@@ -11,7 +11,7 @@ class OrderRepository:
 
     @staticmethod
     def get_order_by_id(order_id, user):
-        return Order.objects.prefetch_related("items__product").get(id=order_id, user=user)
+        return Order.objects.select_related("user").prefetch_related("items__product").get(id=order_id, user=user)
 
     @staticmethod
     def get_user_orders(user, status_filter=None, sort_by="-created_at"):
@@ -26,7 +26,7 @@ class OrderRepository:
         sort_field= sort_by.lstrip("-")
         if sort_field not in allowed_sort_fields:
             sort_by= "-created_at"
-        return orders.prefetch_related("items__product").order_by(sort_by)
+        return orders.select_related("user").prefetch_related("items__product").order_by(sort_by)
 
     @staticmethod
     def get_order_for_update(order_id, user):

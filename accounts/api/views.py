@@ -32,7 +32,7 @@ class ProfileView(APIView):
     permission_classes=[IsAuthenticated]
     def  get(self,request):
         return Response({
-            "message":"Acess granted to profile view",
+            "message":"Access granted to profile view",
             "user_id":request.user.id,
             "username":request.user.username,
             "email":request.user.email,
